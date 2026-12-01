@@ -1,0 +1,42 @@
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Build outputs
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+
+# Compiled files
+*.exe
+*.dll
+*.pdb
+*.obj
+*.lib
+*.ilk
+*.pch
+*.idb
+
+# IDE and temporary files
+*.tmp
+*.log
+*.cache
+
+# OS
+.DS_Store
+Thumbs.db
+# Visual Studio user settings
+*.vcxproj.user
+
+# Generated images
+output_cpu.bmp
+output_gpu.bmp
