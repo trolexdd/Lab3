@@ -56,7 +56,7 @@ __kernel void gaussian_blur(
     {
         long sum = 0;
 
-        for (int ky = 0;-
+        for (int ky = 0;
             ky < 15;
             ky++)
         {

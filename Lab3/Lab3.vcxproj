@@ -134,16 +134,6 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="gaussian.c" />
-    <ClCompile Include="gaussian_opencl.c" />
-    <ClCompile Include="image.c" />
-    <ClCompile Include="main.c" />
-    <ClCompile Include="opencl_utils.c" />
-  </ItemGroup>
-  <ItemGroup>
-    <ClInclude Include="gaussian.h" />
-    <ClInclude Include="gaussian_opencl.h" />
-    <ClInclude Include="image.h" />
-    <ClInclude Include="opencl_utils.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include="gaussian_kernel.cl" />
