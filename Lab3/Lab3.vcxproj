@@ -134,9 +134,18 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="gaussian.c" />
+    <ClCompile Include="hash_bruteforce.c" />
+    <ClCompile Include="hash_opencl.c" />
+    <ClCompile Include="md4.c" />
   </ItemGroup>
   <ItemGroup>
     <None Include="gaussian_kernel.cl" />
+    <None Include="hash_kernel.cl" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="hash_bruteforce.h" />
+    <ClInclude Include="hash_opencl.h" />
+    <ClInclude Include="md4.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

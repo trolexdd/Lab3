@@ -18,8 +18,29 @@
     <ClCompile Include="gaussian.c">
       <Filter>Исходные файлы</Filter>
     </ClCompile>
+    <ClCompile Include="hash_bruteforce.c">
+      <Filter>Исходные файлы</Filter>
+    </ClCompile>
+    <ClCompile Include="hash_opencl.c">
+      <Filter>Исходные файлы</Filter>
+    </ClCompile>
+    <ClCompile Include="md4.c">
+      <Filter>Исходные файлы</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <None Include="gaussian_kernel.cl" />
+    <None Include="hash_kernel.cl" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="hash_bruteforce.h">
+      <Filter>Файлы заголовков</Filter>
+    </ClInclude>
+    <ClInclude Include="hash_opencl.h">
+      <Filter>Файлы заголовков</Filter>
+    </ClInclude>
+    <ClInclude Include="md4.h">
+      <Filter>Файлы заголовков</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>

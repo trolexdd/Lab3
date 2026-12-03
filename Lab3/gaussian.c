@@ -1,9 +1,14 @@
+#define _CRT_SECURE_NO_WARNINGS
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdint.h>
 #include <string.h>
 #include <Windows.h>
 #include <CL/cl.h>
+#include "md4.h"
+#include "hash_bruteforce.h"
+#include "hash_opencl.h"
 
 #define KERNEL_SIZE 15
 #define RADIUS 7
@@ -543,5 +548,90 @@ int main(void)
     }
 
     image_free(&input);
+
+    /* MD4 BRUTE FORCE */
+
+    const int hash_lengths[] = { 3, 4, 5, 6 };
+
+    const int hash_length_count = sizeof(hash_lengths) / sizeof(hash_lengths[0]);
+
+    LARGE_INTEGER hash_frequency;
+    LARGE_INTEGER hash_start;
+    LARGE_INTEGER hash_end;
+
+    QueryPerformanceFrequency(&hash_frequency);
+
+    printf(
+        "\nMD4 brute force benchmark:\n\n"
+    );
+
+    printf(
+        "%-10s %-14s %-10s %-12s %-12s %-10s %-10s\n",
+        "Length",
+        "Keyspace",
+        "CPU ms",
+        "GPU kernel",
+        "GPU total",
+        "Speedup",
+        "Result"
+    );
+
+    printf(
+        "--------------------------------------------------------------------------\n"
+    );
+
+    for (int test = 0; test < hash_length_count; test++) {
+        int length = hash_lengths[test];
+
+        char secret[16];
+        uint64_t last_index = bruteforce_keyspace_size(length) - 1;
+
+        index_to_password(last_index, length, secret);
+
+        unsigned char target_digest[16];
+
+        md4_hash((const unsigned char*)secret, (size_t)length, target_digest);
+
+        char cpu_found[16] = { 0 };
+
+        QueryPerformanceCounter(&hash_start);
+
+        int cpu_ok = hash_search_cpu(target_digest, length, cpu_found);
+
+        QueryPerformanceCounter(&hash_end);
+
+        double cpu_ms =
+            (double)(hash_end.QuadPart - hash_start.QuadPart) * 1000.0 / hash_frequency.QuadPart;
+
+        char gpu_found[16] = { 0 };
+        double gpu_kernel_ms = 0.0;
+        double gpu_total_ms = 0.0;
+
+        int gpu_ok = hash_search_gpu(target_digest, length, gpu_found, &gpu_kernel_ms, &gpu_total_ms);
+
+        int result_ok =
+            cpu_ok == 1 &&
+            gpu_ok == 1 &&
+            strcmp(cpu_found, secret) == 0 &&
+            strcmp(gpu_found, secret) == 0;
+
+        double speedup = cpu_ms / gpu_kernel_ms;
+
+        char keyspace_text[16];
+
+        sprintf(keyspace_text, "%llu", (unsigned long long)(last_index + 1));
+
+        printf(
+            "%-10d %-14s %-10.3f %-12.3f %-12.3f %-10.2f %-10s\n",
+            length,
+            keyspace_text,
+            cpu_ms,
+            gpu_kernel_ms,
+            gpu_total_ms,
+            speedup,
+            result_ok ? "OK" : "MISMATCH"
+        );
+    }
+
     return 0;
 }
